@@ -1,16 +1,21 @@
-import "./MediaGrid.css";
+export default function MediaGrid({ items }) {
+  // Retorno antecipado (Early return) caso não haja dados
+  if (!items || items.length === 0) {
+    return <p className="empty-state">Faça uma busca para ver os resultados.</p>;
+  }
 
-export default function MediaGrid({ results }) {
   return (
     <div className="media-grid">
-      {results.map((item) => (
-        <div className="card" key={item.id}>
-          <img
-            src={item.url}
-            alt={item.title}
+      {items.map((item) => (
+        <div className="media-card" key={item.id}>
+          <img 
+            src={item.url} 
+            alt={`Imagem de ${item.title}`} 
+            loading="lazy" 
           />
-
-          <p>{item.title}</p>
+          <div className="card-info">
+            <p>{item.title}</p>
+          </div>
         </div>
       ))}
     </div>

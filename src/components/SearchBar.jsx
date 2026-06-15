@@ -1,28 +1,15 @@
-import { useState } from "react";
-
-export default function SearchBar({ onSearch }) {
-  const [query, setQuery] = useState("");
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-
-    onSearch(query);
-
-    setQuery("");
-  };
-
+export default function SearchBar({ query, setQuery, onSearch }) {
   return (
-    <form onSubmit={handleSubmit} className="search-form">
-      <input
-        type="text"
-        placeholder="Buscar..."
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
+    <form className="search-form" onSubmit={onSearch}>
+      <input 
+        type="text" 
+        value={query} 
+        onChange={(e) => setQuery(e.target.value)} 
+        placeholder="Buscar filmes, séries ou imagens..."
+        required
       />
-
-      <button type="submit">
-        Buscar
-      </button>
+      <button type="submit">Buscar</button>
     </form>
   );
 }
+

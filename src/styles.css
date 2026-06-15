@@ -1,0 +1,84 @@
+/* Reset básico e tipografia */
+body {
+  margin: 0;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background-color: #141414; /* Fundo escuro padrão Netflix */
+  color: #ffffff;
+}
+
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Layout do Formulário */
+.search-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 2rem;
+}
+
+.search-form input {
+  flex: 1;
+  padding: 12px 16px;
+  background-color: #333;
+  border: 1px solid #555;
+  color: white;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.search-form button {
+  padding: 12px 24px;
+  background-color: #e50914; /* Vermelho destaque */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.search-form button:hover {
+  background-color: #b20710;
+}
+
+/* O Desafio do Grid Responsivo */
+.media-grid {
+  display: grid;
+  /* Cria colunas flexíveis com no mínimo 250px, preenchendo o espaço */
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+/* Estilo do Card individual */
+.media-card {
+  background-color: #2f2f2f;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.media-card:hover {
+  transform: scale(1.05); /* Efeito de destaque ao passar o mouse */
+}
+
+.media-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-info {
+  padding: 15px;
+}
+
+.card-info p {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
